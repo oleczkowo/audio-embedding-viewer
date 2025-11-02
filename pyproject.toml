@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ZPR-P"
+version = "0.0.1"
+authors = [
+    { name="iploszaj", email="igor.ploszaj.stud@pw.edu.pl" },
+    { name="agolebie", email="aleksander.golebiewski.stud@pw.edu.pl" },
+    { name="agozdows", email="aleksander.gozdowski.stud@pw.edu.pl" },
+]
+description = "An app for viewing audio embeddings"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+[project.urls]
+Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
+Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
+
+[tool.setuptools]
+ext-modules = [
+  {name = "dummy", sources = ["src/embedalgo/dummy.cpp"] }
+]
