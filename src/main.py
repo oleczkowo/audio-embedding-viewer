@@ -48,8 +48,8 @@ def process_audio(audio_file_path, text_input):
 iface = gr.Interface(
     fn=process_audio,
     inputs=[
-        gr.Audio(type="filepath", label="Audio File"),
-        gr.Textbox(label="Text Query")
+        gr.Audio(type="filepath", label="Audio File", format='wav', max_length=10*60),
+        gr.Textbox(label="Text Query", max_length=100)
     ],
     outputs="text",
     title="ZPRP 07: Audio Embedding Browser (Prototype)",
