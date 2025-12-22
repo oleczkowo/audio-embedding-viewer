@@ -14,6 +14,8 @@ The package along with its contents and references in `pyproject.toml` should be
 
 
 ### How do I run this?
+`streamlit run src/main.py`
+
 Ensure `ffmpeg` is installed in your system to use non-.wav files.
 Run `$ pip install .`, the package should build and install defined requirements.
 
