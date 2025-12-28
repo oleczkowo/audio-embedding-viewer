@@ -1,16 +1,17 @@
 import gradio as gr
-import sys
 
-# Attempt to import the compiled C++ module named "dummy"
-try:
-    import dummy
-except ImportError:
-    # This error indicates the C++ module has not been built or installed.
-    print("ERROR: Could not import the C++ module (dummy).",
-          file=sys.stderr)
-    print("Have you successfully run 'pip install -e .' in your venv?",
-          file=sys.stderr)
-    sys.exit(1)
+# import sys
+
+# # Attempt to import the compiled C++ module named "dummy"
+# try:
+#     import dummy
+# except ImportError:
+#     # This error indicates the C++ module has not been built or installed.
+#     print("ERROR: Could not import the C++ module (dummy).",
+#           file=sys.stderr)
+#     print("Have you successfully run 'pip install -e .' in your venv?",
+#           file=sys.stderr)
+#     sys.exit(1)
 
 
 def process_audio(audio_file_path, text_input):
@@ -31,15 +32,10 @@ def process_audio(audio_file_path, text_input):
     print(f"Received audio file path: {audio_file_path}")
     print(f"Received text query: {text_input}")
 
-    # Call the 'dummy' function from our compiled C++ module.
-    # In the prototype, this simply returns "Hello from c++!"
-    result_from_cpp = dummy.dummy()
-
     # Return a formatted string to the Gradio output component.
     return (
         f"File Path: {audio_file_path}\n"
         f"Text Query: {text_input}\n"
-        f"Result from C++: {result_from_cpp}"
     )
 
 
@@ -48,7 +44,8 @@ def process_audio(audio_file_path, text_input):
 iface = gr.Interface(
     fn=process_audio,
     inputs=[
-        gr.Audio(type="filepath", label="Audio File", format='wav', max_length=10*60),
+        gr.Audio(type="filepath",
+                 label="Audio File", format='wav'),
         gr.Textbox(label="Text Query", max_length=100)
     ],
     outputs="text",

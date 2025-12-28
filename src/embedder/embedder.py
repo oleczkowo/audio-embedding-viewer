@@ -12,7 +12,7 @@ class Embedder:
             enable_fusion: bool = False
             ):
         """Embedder class initializer (CLAP model)
-        
+
         Args:
             checkpoint_path: path to a specific checkpoint (default if none)
             amodel: architecture model (default: 'HTSAT-base')
