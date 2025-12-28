@@ -1,4 +1,5 @@
 /build
 /src/ZPR_P.egg-info
 /venv
+/.venv
 *.pyd

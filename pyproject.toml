@@ -21,14 +21,10 @@ license = "MIT"
 license-files = ["LICEN[CS]E*"]
 dependencies = [
     "gradio",
+    "laion-clap>=1.1.7",
 ]
 
 
 [project.urls]
 Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
 Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
-
-[tool.setuptools]
-ext-modules = [
-  {name = "dummy", sources = ["src/embedalgo/dummy.cpp"] }
-]
