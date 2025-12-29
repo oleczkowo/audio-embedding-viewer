@@ -11,13 +11,15 @@ class Embedder:
             amodel: str = 'HTSAT-base',
             enable_fusion: bool = False
             ):
-        """Embedder class initializer (CLAP model)
-
-        Args:
-            checkpoint_path: path to a specific checkpoint (default if none)
-            amodel: architecture model (default: 'HTSAT-base')
-            enable_fusion: Whether to enable fusion (default: False)
-
+        """
+        Embedder class initializer (CLAP model)
+        :param self
+        :param checkpoint_path: path to a specific checkpoint (default if none)
+        :type checkpoint_path: Optional[str]
+        :param amodel: architecture model (default: 'HTSAT-base')
+        :type amodel: str
+        :param enable_fusion: Whether to enable fusion (default: False)
+        :type enable_fusion: bool
         """
         self.__device = torch.device(
             "cuda" if torch.cuda.is_available() else "cpu")
@@ -63,6 +65,20 @@ class Embedder:
             print(f"ERROR: Failed to load checkpoint. Error: {e}",
                   file=sys.stderr)
             raise
+
+    def get_text_embedding(self, text: str) -> torch.Tensor:
+        with torch.no_grad():
+            text_embed = self.__clap_model.get_text_embedding(
+                [text], use_tensor=True)
+        return text_embed
+
+    def get_audio_embedding(self, audio_path: str) -> torch.Tensor:
+        with torch.no_grad():
+            audio_embed = self.__clap_model.get_audio_embedding_from_filelist(
+                x=[audio_path],
+                use_tensor=True
+            )
+        return audio_embed
 
     @property
     def device(self):
