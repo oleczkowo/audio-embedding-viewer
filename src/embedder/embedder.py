@@ -1,5 +1,6 @@
 import laion_clap
 import torch
+import numpy as np
 import sys
 from typing import Optional
 
@@ -66,21 +67,24 @@ class Embedder:
                   file=sys.stderr)
             raise
 
-    def get_text_embedding(self, text: str) -> torch.Tensor:
-        with torch.no_grad():
-            text_embed = self.__clap_model.get_text_embedding(
-                [text], use_tensor=True)
-        return text_embed
-
-    def get_audio_embedding(self, audio_path: str) -> torch.Tensor:
-        with torch.no_grad():
-            audio_embed = self.__clap_model.get_audio_embedding_from_filelist(
-                x=[audio_path],
-                use_tensor=True
-            )
-        return audio_embed
-
     @property
     def device(self):
         """Get the device being used."""
         return self.__device
+
+    def get_text_embedding(self, text: str) -> np.ndarray:
+        with torch.no_grad():
+            text_embed: torch.Tensor = self.__clap_model.get_text_embedding(
+                [text], use_tensor=True
+            )
+        return text_embed.squeeze(0).cpu().numpy().astype(np.float32)
+
+    def get_audio_embedding(self, audio_path: str) -> np.ndarray:
+        with torch.no_grad():
+            audio_embed: torch.Tensor = (
+                self.__clap_model.get_audio_embedding_from_filelist(
+                    x=[audio_path],
+                    use_tensor=True
+                )
+            )
+        return audio_embed.squeeze(0).cpu().numpy().astype(np.float32)
