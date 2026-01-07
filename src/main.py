@@ -1,5 +1,5 @@
 import gradio as gr
-from embedder.embedder import Embedder
+from python.embedder.embedder import Embedder
 # from embedder.tsne.tsne import ClapModelTSNE
 
 embedder = Embedder(
