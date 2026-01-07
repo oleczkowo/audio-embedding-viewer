@@ -21,5 +21,10 @@ PYBIND11_MODULE(algorithms_cpp, m) {
             std::array<double, 512> arr;
             std::copy(query.begin(), query.end(), arr.begin());
             return self.get_1nn(arr);
+        })
+        .def("get_knn", [](KDTree<512>& self, const std::vector<double>& query, int k) {
+            std::array<double, 512> arr;
+            std::copy(query.begin(), query.end(), arr.begin());
+            return self.get_knn(arr, k);
         });
 }

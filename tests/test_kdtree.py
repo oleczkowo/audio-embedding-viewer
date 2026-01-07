@@ -66,3 +66,16 @@ def test_get_1nn_multiple_queries(tree_example_1):
         idx, dist = tree.get_1nn(query.tolist())
         assert 0 <= idx < len(embeddings)
         assert dist >= 0
+
+
+def test_get_knn_1(tree_example_1):
+    tree, embeddings = tree_example_1
+    query = np.random.rand(512).astype(np.float64)
+    results = tree.get_knn(query.tolist(), 5)
+
+    assert isinstance(results, list)
+    assert len(results) <= 5
+
+    for idx, dist in results:
+        assert isinstance(idx, int)
+        assert isinstance(dist, float)

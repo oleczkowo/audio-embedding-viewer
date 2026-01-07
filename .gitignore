@@ -3,3 +3,8 @@
 /venv
 /.venv
 *.pyd
+tests/__pycache__
+tests/.benchmarks
+.pytest_cache
+.vscode
+music_speech_audioset_epoch_15_esc_89.98.pt
