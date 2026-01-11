@@ -39,8 +39,3 @@ test = [
 [project.urls]
 Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
 Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
-
-[tool.setuptools]
-ext-modules = [
-  {name = "dummy", sources = ["src/embedalgo/dummy.cpp"] }
-]
