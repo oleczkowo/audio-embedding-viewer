@@ -1,11 +1,12 @@
-import gradio as gr
 import numpy as np
 from python.embedder.embedder import Embedder
 # from embedder.tsne.tsne import ClapModelTSNE
+import sys
+import streamlit as st
+import plotly.express as px
 
 # embedder = Embedder(checkpoint_path="music_speech_audioset_epoch_15_esc_89.98.pt")
 embedder = Embedder()
-
 
 def process_audio(audio_file_path, text_input):
     if audio_file_path is None:
@@ -32,17 +33,23 @@ def process_audio(audio_file_path, text_input):
         f"Text preview: {text_embedding[0].tolist()}"
     )
 
-
-iface = gr.Interface(
-    fn=process_audio,
-    inputs=[
-        gr.Audio(type="filepath", label="Audio File", format='wav'),
-        gr.Textbox(label="Text Query", max_length=100)
-    ],
-    outputs="text",
-    title="ZPRP 07: Audio Embedding Browser",
-)
-
+# --- Application Entry Point ---
 if __name__ == "__main__":
-    print("Launching Gradio interface...")
-    iface.launch()
+    st.set_page_config(layout="wide")
+    st.header("ZPRP 07: Audio Embedding Browser (Prototype)")
+    ss = st.session_state
+    input_c, output_c = st.columns(2)
+
+    form = input_c.form("input")
+    form.audio_input("Record audio", key="recorder")
+    form.file_uploader("...or upload a file", type="wav", key="uploader")
+    form.text_input("Text query", max_chars=100, key="query")
+    form.form_submit_button("Submit")
+
+    input_c.container(border=True).write(ss.query if ss.query else "Output")
+
+    fig = px.scatter_3d(x=np.random.default_rng(1).standard_normal(10),
+                        y=np.random.default_rng(2).standard_normal(10),
+                        z=np.random.default_rng(3).standard_normal(10))
+    fig.update_layout(margin=dict(t=0, b=0))
+    output_c.container(border=True).plotly_chart(fig)

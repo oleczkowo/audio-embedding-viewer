@@ -25,7 +25,9 @@ dependencies = [
     "numpy",
     "torch < 2.8", # <2.8 for cc ~5.0 / sm_50
     "laion_clap",
-    "torchvision"
+    "torchvision",
+    "streamlit",
+    "plotly"
 ]
 
 [project.optional-dependencies]
