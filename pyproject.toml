@@ -22,6 +22,15 @@ license-files = ["LICEN[CS]E*"]
 dependencies = [
     "gradio",
     "laion-clap>=1.1.7",
+    "numpy",
+    "torch < 2.8", # <2.8 for cc ~5.0 / sm_50
+    "laion_clap",
+    "torchvision"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest"
 ]
 
 

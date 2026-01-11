@@ -1,9 +1,10 @@
 import gradio as gr
+import numpy as np
 from python.embedder.embedder import Embedder
 # from embedder.tsne.tsne import ClapModelTSNE
 
-embedder = Embedder(
-    checkpoint_path="music_speech_audioset_epoch_15_esc_89.98.pt")
+# embedder = Embedder(checkpoint_path="music_speech_audioset_epoch_15_esc_89.98.pt")
+embedder = Embedder()
 
 
 def process_audio(audio_file_path, text_input):
@@ -17,15 +18,18 @@ def process_audio(audio_file_path, text_input):
     text_embedding = embedder.get_text_embedding(text_input)
 
     similarity = (audio_embedding * text_embedding).sum() / (
-        audio_embedding.norm() * text_embedding.norm()
+        # audio_embedding.norm() * text_embedding.norm()
+        np.linalg.norm(audio_embedding) * np.linalg.norm(text_embedding)
     )
 
     return (
         f"Audio embedding shape: {audio_embedding.shape}\n"
         f"Text embedding shape: {text_embedding.shape}\n"
         f"Similarity score: {similarity:.4f}\n"
-        f"Audio preview: {audio_embedding[0][:5].tolist()}\n"
-        f"Text preview: {text_embedding[0][:5].tolist()}"
+        # f"Audio preview: {audio_embedding[0][:5].tolist()}\n"
+        # f"Text preview: {text_embedding[0][:5].tolist()}"
+        f"Audio preview: {audio_embedding[0].tolist()}\n"
+        f"Text preview: {text_embedding[0].tolist()}"
     )
 
 
