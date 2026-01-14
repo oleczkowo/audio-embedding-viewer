@@ -27,7 +27,9 @@ dependencies = [
     "laion_clap",
     "torchvision",
     "streamlit",
-    "plotly"
+    "plotly",
+    "pybind11>=3.0.1",
+    "umap-learn>=0.5.11",
 ]
 
 [project.optional-dependencies]
@@ -39,3 +41,11 @@ test = [
 [project.urls]
 Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
 Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+    "flake8>=7.3.0",
+    "isort>=7.0.0",
+    "mypy>=1.19.1",
+]

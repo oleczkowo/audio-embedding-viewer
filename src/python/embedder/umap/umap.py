@@ -4,14 +4,13 @@ from umap import UMAP
 
 class ClapModelUMAP:
     def __init__(
-            self, n_components: int = 3,
-            n_neighbors: int = 2,
-            min_dist: float = 0.1):
+        self, n_components: int = 3, n_neighbors: int = 2, min_dist: float = 0.1
+    ):
         self.umap = UMAP(
             n_components=n_components,
             n_neighbors=n_neighbors,
             min_dist=min_dist,
-            random_state=42
+            random_state=42,
         )
         self.is_fitted = False
 

@@ -1,9 +1,11 @@
 import sys
-sys.path.insert(0, 'build')
 
-from python.embedder.embedder import Embedder
-from python.embed_manager.embed_manager import EmbedManager
+sys.path.insert(0, "build")
+
 from pathlib import Path
+
+from python.embed_manager.embed_manager import EmbedManager
+from python.embedder.embedder import Embedder
 
 embedder = Embedder()
 store = EmbedManager(data_dir="data")
