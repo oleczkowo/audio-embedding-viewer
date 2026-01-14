@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0.3"]
+requires = ["setuptools>=77.0.3", "pybind11"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -37,7 +37,6 @@ test = [
     "pytest"
 ]
 
-
 [project.urls]
 Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
 Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
@@ -49,3 +48,6 @@ dev = [
     "isort>=7.0.0",
     "mypy>=1.19.1",
 ]
+
+[project.scripts]
+populate = "python.scripts.populate:app"

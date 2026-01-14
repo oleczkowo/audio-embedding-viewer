@@ -19,6 +19,8 @@ The package along with its contents and references in `pyproject.toml` should be
 Ensure `ffmpeg` is installed in your system to use non-.wav files.
 Run `$ pip install .`, the package should build and install defined requirements.
 
+`populate` - tool for batch uploads
+
 #### Quick fixes:
 1. `pip._vendor.tomli.TOMLDecodeError: Invalid statement (at line 1, column 1)`:
 Check for a BOM character at the beginning of `pyproject.toml`: `$ head -5 pyproject.toml | cat -A`.
