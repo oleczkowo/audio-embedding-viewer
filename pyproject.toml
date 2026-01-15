@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0.3"]
+requires = ["setuptools>=77.0.3", "pybind11"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,7 +12,7 @@ authors = [
 ]
 description = "An app for viewing audio embeddings"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <=3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -24,10 +24,11 @@ dependencies = [
     "laion-clap>=1.1.7",
     "numpy",
     "torch < 2.8", # <2.8 for cc ~5.0 / sm_50
-    "laion_clap",
     "torchvision",
     "streamlit",
-    "plotly"
+    "plotly",
+    "pybind11>=3.0.1",
+    "umap-learn>=0.5.11",
 ]
 
 [project.optional-dependencies]
@@ -35,7 +36,17 @@ test = [
     "pytest"
 ]
 
-
 [project.urls]
 Homepage = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z"
 Issues = "https://gitlab-stud.elka.pw.edu.pl/iploszaj/zpr-zprp-2025z/-/issues"
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+    "flake8>=7.3.0",
+    "isort>=7.0.0",
+    "mypy>=1.19.1",
+]
+
+[project.scripts]
+populate = "python.scripts.populate:app"
