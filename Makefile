@@ -107,17 +107,17 @@ endif
 # --- Code Quality ---
 format:
 	@echo "--> Sorting imports (isort)..."
-	isort $(SRC_DIR)
+	$(PYTHON) -m isort $(SRC_DIR)
 	@echo "--> Formatting code (black)..."
-	black $(SRC_DIR)
+	$(PYTHON) -m black $(SRC_DIR)
 
 lint:
 	@echo "--> Checking style (flake8)..."
-	flake8 $(SRC_DIR)
+	$(PYTHON) -m flake8 $(SRC_DIR)
 
 type-check:
 	@echo "--> Checking types (mypy)..."
-	mypy $(SRC_DIR)
+	$(PYTHON) -m mypy $(SRC_DIR)
 
 check:
 	-$(MAKE) format

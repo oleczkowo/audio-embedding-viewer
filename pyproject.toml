@@ -12,7 +12,7 @@ authors = [
 ]
 description = "An app for viewing audio embeddings"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <=3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -24,7 +24,6 @@ dependencies = [
     "laion-clap>=1.1.7",
     "numpy",
     "torch < 2.8", # <2.8 for cc ~5.0 / sm_50
-    "laion_clap",
     "torchvision",
     "streamlit",
     "plotly",
