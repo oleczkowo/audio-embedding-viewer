@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 from typing import Any, Optional, Tuple
 
 import numpy as np
@@ -401,10 +402,16 @@ def main():
                         try:
                             vector = ai_embedder.get_audio_embedding(new_file)
                             name = new_name if new_name else new_file.name
-                            db_manager.add_embedding(vector, name)
-                            db_manager.save()
-                            st.success(f"Added: {name}")
-                            st.rerun()
+                            idx = db_manager.add_embedding(vector, name)
+
+                            if idx is not None:
+                                db_manager.save()
+                                st.success(f"Added: {name} (ID: {idx})")
+                                time.sleep(1)
+                                st.rerun()
+                            else:
+                                st.warning(f"Duplicate detected! '{name}' skipped.")
+
                         except Exception as e:
                             st.error(f"Error: {e}")
 
@@ -414,6 +421,13 @@ def main():
             st.markdown("### Searching")
             search_query = st.text_input("Query:", key="search_query")
             neighbor_count = st.slider("Neighbors:", 1, 10, 5)
+
+            # C++ Engine Selection
+            st.markdown("### Search Engine")
+            algo_choice = st.radio(
+                "Algorithm:", ["BallTree", "KDTree"], horizontal=True
+            )
+            algo_key = algo_choice.lower()
 
             # Visualization Controls
             st.markdown("### Visualization")
@@ -425,12 +439,17 @@ def main():
                 if search_query:
                     query_vector = ai_embedder.get_text_embedding(search_query)
                     results = db_manager.get_neighbors_info(
-                        query_vector, k=neighbor_count
+                        query_vector, k=neighbor_count, algo=algo_key
                     )
 
                     st.write("Results (Distance):")
                     for r in results:
-                        st.markdown(f"- **{r['custom_name']}**: `{r['distance']:.4f}`")
+                        with st.container(border=True):
+                            c1, c2 = st.columns([5, 3])
+                            c1.markdown(f"**{r['custom_name']}**")
+                            c1.caption(f"Dist: {r['distance']:.4f} | ID: {r['index']}")
+
+                            c2.markdown(f"`{r['search_time']*1000:.2f} ms`")
 
                     ss.query_history.append(
                         {"text": search_query, "vector": query_vector}
