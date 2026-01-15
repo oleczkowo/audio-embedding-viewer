@@ -1,5 +1,8 @@
 # ZPR-ZPRP-2025Z
+Contrastive Language-Audio Pretraining (CLAP) based tool for creating and viewing audio and text embeddings. It is a streamlit web application utilising `T-SNE` and `Umap` dimensionality reduction algorithms for visualisation purposes. In comparison mode, the program takes two inputs (either text or audio) and generates their similarity score. The embeddings are handled by a `C++` external module that implements a `k-d tree` data structure for quick search and retrieval. Additionally, a custom script is provided for batch audio uploads. 
 
+*Inspired by the LAION-AI / CLAP project:*
+https://github.com/LAION-AI/CLAP
 ### How do I run this?
 ##### First of all: build the package
 `$ pip install .` - installs the necessary dependencies, builds the `cpp` external module 
