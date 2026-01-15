@@ -9,44 +9,55 @@ VENV_DIR = .venv
 ifeq ($(OS),Windows_NT)
     RM_DIR = rmdir /s /q
     RM_FILE = del /q
-	VENV_PYTHON = $(VENV_DIR)/Scripts/python
     VENV_PIP = $(VENV_DIR)/Scripts/pip
-	PYTHON_CMD = python
+	PYTHON_SYS = python
 else
     RM_DIR = rm -rf
     RM_FILE = rm -f
-	VENV_PYTHON = $(VENV_DIR)/bin/python
     VENV_PIP = $(VENV_DIR)/bin/pip
-	PYTHON_CMD = python3
+	PYTHON_SYS = python3
 endif
 
-PYTHON = $(PYTHON_CMD)
-PYTHON_SYS = $(PYTHON_CMD)
 
+# --- Auto-Detection of Python Environment ---
 UV_CHECK := $(shell command -v uv 2> /dev/null)
 
-.PHONY: help install build-cpp format lint type-check check populate run clean
+# --- GLOBAL PYTHON VARIABLE ---
+ifdef UV_CHECK
+    PYTHON := uv run python
+    STREAMLIT := uv run streamlit
+else ifneq ($(wildcard $(VENV_BIN)/python),)
+    PYTHON := $(VENV_BIN)/python
+    STREAMLIT := $(PYTHON) -m streamlit
+else
+    PYTHON := $(PYTHON_SYS)
+    STREAMLIT := $(PYTHON) -m streamlit
+endif
+
+.PHONY: help install build-cpp format lint type-check check populate run clean test
 
 help:
 	@echo "----------------------------------------------------------------"
 	@echo "PROJECT MANAGEMENT (Audio Embedding Browser - Python + C++)"
 	@echo "----------------------------------------------------------------"
 	@echo "Setup & Build:"
-	@echo "  make install       - Install dependencies & download model"
-	@echo "  make build-cpp     - Compile C++ backend (CMake)"
+	@echo "  make install       	- Install dependencies & download model"
+	@echo "  make build-cpp			- Compile C++ backend (CMake)"
 	@echo ""
 	@echo "Execution:"
-	@echo "  make populate      - Run script to add samples to database"
-	@echo "  make run           - Run Streamlit application"
+	@echo "  make populate			- Run script to add samples to database"
+	@echo "  make download-model 	- Download the AI model"
+	@echo "  make run           	- Run Streamlit application"
 	@echo ""
 	@echo "Code Quality:"
-	@echo "  make format        - Auto-format code (isort + black)"
-	@echo "  make lint          - Check code style (flake8)"
-	@echo "  make type-check    - Check types (mypy)"
-	@echo "  make check         - Run all quality checks"
+	@echo "  make format			- Auto-format code (isort + black)"
+	@echo "  make lint          	- Check code style (flake8)"
+	@echo "  make type-check    	- Check types (mypy)"
+	@echo "  make check         	- Run all quality checks"
+	@echo "  make test				- Run tests (pytest)"
 	@echo ""
 	@echo "Maintenance:"
-	@echo "  make clean         - Remove build artifacts and cache"
+	@echo "  make clean         	- Remove build artifacts and cache"
 	@echo "----------------------------------------------------------------"
 
 
